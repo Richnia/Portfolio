@@ -167,18 +167,9 @@ window.addEventListener("load", () => {
 });
 
 
-   
-// ===============================
-// BOUTON RETOUR EN HAUT
-// ===============================
+    const backToTopBtn = document.getElementById('back-to-top');
 
-const backToTopBtn = document.getElementById('back-to-top');
-
-if (backToTopBtn) {
-
-    // Vérifier la position de défilement
-    function updateBackToTopVisibility() {
-
+    window.addEventListener('scroll', () => {
         const triggerHeight = window.innerWidth < 600 ? 500 : 300;
 
         if (window.scrollY > triggerHeight) {
@@ -186,17 +177,17 @@ if (backToTopBtn) {
         } else {
             backToTopBtn.style.display = 'none';
         }
-    }
-
-    // Surveiller le défilement de la page
-    window.addEventListener('scroll', updateBackToTopVisibility, {
-        passive: true
     });
 
-    // Vérifier également dès le chargement
-    updateBackToTopVisibility();
-
-    // Revenir en haut lorsqu'on clique sur le bouton
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    
+     // Revenir en haut lorsqu'on clique sur le bouton
     backToTopBtn.addEventListener('click', () => {
 
         window.scrollTo({
@@ -204,6 +195,4 @@ if (backToTopBtn) {
             behavior: 'smooth'
         });
 
-    });
-
-}
+                                  
