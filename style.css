@@ -627,45 +627,29 @@
             line-height: 1.8;
         }
 
-        /* ============================
-           COMPÉTENCES TECHNIQUES
-           ============================ */
+        /* Skills Grid */
 
+        .skill-card {
+    min-height: 250px;
+        }
         .skills-section {
             margin: 4rem 0;
         }
 
-        .skills-main-title {
-            text-align: center;
-            color: white;
-            font-size: 2rem;
-            font-weight: 700;
-            line-height: 1.4;
-            margin: 0 0 2rem;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            align-items: stretch;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
+       .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
 
         .skill-card {
-            min-width: 0;
-            min-height: 300px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
             padding: 2rem;
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 8px 28px rgba(31, 38, 135, 0.12);
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            transition: all 0.4s;
             position: relative;
             overflow: hidden;
         }
@@ -674,71 +658,47 @@
             content: '';
             position: absolute;
             top: -50%;
-            left: -70%;
-            width: 60%;
+            left: -50%;
+            width: 200%;
             height: 200%;
-            background: linear-gradient(
-                45deg,
-                transparent,
-                rgba(255, 255, 255, 0.12),
-                transparent
-            );
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
             transform: rotate(45deg);
-            transition: left 0.7s ease;
-            pointer-events: none;
+            transition: all 0.6s;
         }
 
         .skill-card:hover::before {
-            left: 120%;
+            left: 100%;
         }
 
         .skill-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 18px 42px rgba(99, 102, 241, 0.28);
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.5);
             border-color: var(--accent);
         }
 
         .skill-card h4 {
-            position: relative;
-            z-index: 1;
             color: var(--accent);
-            margin: 0 0 1.2rem;
-            font-size: 1.2rem;
-            line-height: 1.45;
-            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
         }
 
         .skill-card ul {
-            position: relative;
-            z-index: 1;
             list-style: none;
             color: white;
-            margin: 0;
-            padding: 0;
         }
 
         .skill-card li {
-            color: white;
-            font-size: 1.02rem;
-            line-height: 1.55;
-            padding: 0.42rem 0 0.42rem 1.35rem;
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
             position: relative;
-            overflow-wrap: anywhere;
         }
 
         .skill-card li::before {
             content: '▸';
             position: absolute;
             left: 0;
-            top: 0.42rem;
             color: var(--primary);
-            font-weight: 700;
-        }
-
-        @media (max-width: 1100px) and (min-width: 769px) {
-            .skills-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+            font-weight: bold;
         }
 
         /* Certifications Section */
