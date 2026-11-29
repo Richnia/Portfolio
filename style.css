@@ -632,6 +632,22 @@
         .skill-card {
     min-height: 250px;
         }
+  
+.skills-main-title {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 auto 2rem;
+}
+
+.skills-section {
+    margin: 4rem 0;
+}
+
         .skills-section {
             margin: 4rem 0;
         }
