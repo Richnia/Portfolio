@@ -1860,5 +1860,134 @@
 }
 
 
+/* =====================================
+   BOUTON MODE CLAIR / MODE SOMBRE
+===================================== */
 
+.theme-switch {
+    width: 88px;
+    height: 48px;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: none !important;
+    outline-offset: 4px;
+}
 
+.theme-switch__track {
+    position: relative;
+    display: block;
+    width: 84px;
+    height: 44px;
+    border-radius: 50px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #b8e0f5,
+        #75b8e8
+    );
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.12),
+        0 3px 10px rgba(0, 0, 0, 0.15);
+
+    transition: background 0.35s ease;
+}
+
+/* Curseur blanc */
+
+.theme-switch__thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+    background: #ffffff;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    z-index: 2;
+
+    transition: transform 0.35s cubic-bezier(
+        0.68, -0.55, 0.265, 1.55
+    );
+}
+
+/* Soleil */
+
+.theme-switch__sun {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #ffffff;
+    font-size: 18px;
+
+    transition: opacity 0.3s ease;
+}
+
+/* Lune */
+
+.theme-switch__moon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #ffffff;
+    font-size: 21px;
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+/* =====================================
+   MODE SOMBRE
+===================================== */
+
+body.dark-mode .theme-switch__track {
+    background: linear-gradient(
+        135deg,
+        #243d96,
+        #14265f
+    );
+}
+
+/* Déplacement du curseur */
+
+body.dark-mode .theme-switch__thumb {
+    transform: translateX(40px);
+}
+
+/* Disparition du soleil */
+
+body.dark-mode .theme-switch__sun {
+    opacity: 0;
+}
+
+/* Apparition de la lune */
+
+body.dark-mode .theme-switch__moon {
+    opacity: 1;
+}
+
+/* Animation réduite si nécessaire */
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-switch__track,
+    .theme-switch__thumb,
+    .theme-switch__sun,
+    .theme-switch__moon {
+        transition: none;
+    }
+}
