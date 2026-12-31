@@ -1952,9 +1952,108 @@
 }
 
 /* =====================================
-   MODE SOMBRE
+   BOUTON MODE CLAIR / MODE SOMBRE
 ===================================== */
 
+/* Alignement du menu sur une seule ligne */
+@media screen and (min-width: 769px) {
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-links > li {
+        display: flex;
+        align-items: center;
+    }
+}
+
+/* Bouton réduit */
+.theme-switch {
+    width: 70px;
+    height: 40px;
+    min-width: 70px;
+    padding: 0 !important;
+    margin: 0;
+    border: none !important;
+    background: transparent !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: none !important;
+    flex-shrink: 0;
+}
+
+/* Fond de l'interrupteur */
+.theme-switch__track {
+    position: relative;
+    display: block;
+    width: 66px;
+    height: 36px;
+    border-radius: 50px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #b8e0f5,
+        #75b8e8
+    );
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+    transition: background 0.35s ease;
+}
+
+/* Curseur blanc */
+.theme-switch__thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+    background: #ffffff;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+    z-index: 2;
+
+    transition: transform 0.35s ease;
+}
+
+/* Soleil */
+.theme-switch__sun {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: white;
+    font-size: 15px;
+
+    transition: opacity 0.3s ease;
+}
+
+/* Lune */
+.theme-switch__moon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: white;
+    font-size: 18px;
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+/* MODE SOMBRE */
 body.dark-mode .theme-switch__track {
     background: linear-gradient(
         135deg,
@@ -1964,30 +2063,16 @@ body.dark-mode .theme-switch__track {
 }
 
 /* Déplacement du curseur */
-
 body.dark-mode .theme-switch__thumb {
-    transform: translateX(40px);
+    transform: translateX(30px);
 }
 
-/* Disparition du soleil */
-
+/* Masquer le soleil */
 body.dark-mode .theme-switch__sun {
     opacity: 0;
 }
 
-/* Apparition de la lune */
-
+/* Afficher la lune */
 body.dark-mode .theme-switch__moon {
     opacity: 1;
-}
-
-/* Animation réduite si nécessaire */
-
-@media (prefers-reduced-motion: reduce) {
-    .theme-switch__track,
-    .theme-switch__thumb,
-    .theme-switch__sun,
-    .theme-switch__moon {
-        transition: none;
-    }
 }
