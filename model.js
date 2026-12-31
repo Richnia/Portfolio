@@ -91,14 +91,58 @@ navLinks.forEach(link => {
     });
 });
 
-// ===============================
-// DARK MODE
-// ===============================
-const darkToggle = document.getElementById('darkToggle');
+// ======================================
+// MODE CLAIR / MODE SOMBRE
+// ======================================
+
+const darkToggle = document.getElementById("darkToggle");
+
 if (darkToggle) {
-    darkToggle.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
+
+    // Appliquer le thème
+    function appliquerTheme(modeSombre) {
+
+        document.body.classList.toggle(
+            "dark-mode",
+            modeSombre
+        );
+
+        darkToggle.setAttribute(
+            "aria-pressed",
+            String(modeSombre)
+        );
+
+        darkToggle.setAttribute(
+            "aria-label",
+            modeSombre
+                ? "Activer le mode clair"
+                : "Activer le mode sombre"
+        );
+    }
+
+    // Restaurer le dernier thème choisi
+    const themeEnregistre = localStorage.getItem("theme-rd");
+
+    appliquerTheme(themeEnregistre === "dark");
+
+    // Changer de thème au clic
+    darkToggle.addEventListener("click", () => {
+
+        const modeSombreActuel =
+            document.body.classList.contains("dark-mode");
+
+        const nouveauMode = !modeSombreActuel;
+
+        appliquerTheme(nouveauMode);
+
+        // Enregistrer le choix
+        localStorage.setItem(
+            "theme-rd",
+            nouveauMode ? "dark" : "light"
+        );
+
     });
+
 }
 
 // ===============================
